@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160f19">
+<title>Our Memories — Lina</title>
+<style>
+:root {
+  --pink:#f5b8cf; --rose:#d985a9; --ink:#160f19; --muted:#c9bac5;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; color:#fff; background:
+  radial-gradient(ellipse at 15% 10%, #542b46 0%, transparent 42%),
+  radial-gradient(ellipse at 90% 55%, #3b263c 0%, transparent 40%), var(--ink);
+  font-family:Georgia, 'Times New Roman', serif; overflow-x:hidden;
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.12; z-index:0;
+  background-image:radial-gradient(#fff 0.7px, transparent .7px);
+  background-size:34px 34px;
+}
+button { font:inherit; }
+#intro {
+  position:fixed; inset:0; z-index:20; display:grid; place-items:center;
+  background:linear-gradient(145deg,#160f19,#321a2d); transition:opacity 1s, visibility 1s;
+}
+#intro.hide { opacity:0; visibility:hidden; }
+.intro-inner { text-align:center; padding:24px; }
+.envelope {
+  width:150px; height:105px; margin:0 auto 28px; position:relative; cursor:pointer;
+  border-radius:8px; background:#d98eae; box-shadow:0 20px 70px #0008;
+  animation:float 3s ease-in-out infinite;
+}
+.envelope:before {
+  content:""; position:absolute; inset:0; background:#efb6cc;
+  clip-path:polygon(0 0,100% 0,50% 62%);
+}
+.envelope:after {
+  content:"♥"; position:absolute; left:0; right:0; top:33px; color:#78334f; font-size:30px;
+}
+@keyframes float { 50% { transform:translateY(-12px) rotate(1deg); } }
+.eyebrow { color:var(--pink); letter-spacing:4px; text-transform:uppercase; font:11px Arial,sans-serif; }
+.intro-inner h1 { font-size:clamp(32px,7vw,58px); font-weight:normal; margin:12px 0; }
+.intro-inner p { color:var(--muted); line-height:1.7; }
+.pill {
+  border:1px solid #e8a9c5; background:#e8a9c51a; color:white; border-radius:40px;
+  padding:13px 25px; margin-top:14px; cursor:pointer; transition:.3s;
+}
+.pill:hover { background:#e8a9c533; transform:translateY(-2px); }
+main { position:relative; z-index:1; }
+.hero { min-height:82vh; display:grid; place-items:center; text-align:center; padding:90px 20px 55px; }
+.hero-content { max-width:760px; }
+.hero h1 { font-size:clamp(44px,9vw,88px); font-weight:normal; line-height:1.05; margin:18px 0; }
+.hero h1 em { color:var(--pink); font-weight:normal; }
+.hero p { max-width:540px; margin:0 auto; color:var(--muted); line-height:1.9; font-size:17px; }
+.scroll-note { margin-top:55px; color:#d5a9bd; font:10px Arial,sans-serif; letter-spacing:3px; }
+.section { padding:55px 22px 90px; }
+.section-head { text-align:center; margin:0 auto 38px; }
+.section-head small { color:var(--rose); letter-spacing:4px; text-transform:uppercase; font:10px Arial,sans-serif; }
+.section-head h2 { font-size:clamp(30px,5vw,46px); font-weight:normal; margin:12px 0; }
+.section-head p { color:var(--muted); line-height:1.7; }
+.gallery {
+  width:min(1120px,100%); margin:auto; display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:19px;
+}
+.photo-card {
+  margin:0; overflow:hidden; border:1px solid #e7b1c52c; border-radius:15px;
+  background:#ffffff09; box-shadow:0 14px 35px #0003;
+  transform:translateY(85px) scale(.94); opacity:0;
+  transition:opacity .85s cubic-bezier(.2,.75,.25,1), transform .85s cubic-bezier(.2,.75,.25,1), border-color .4s;
+  transition-delay:var(--delay,0ms);
+}
+/* Photos slide up from below, alternating slightly from left and right. */
+.photo-card:nth-child(odd) { transform:translate(-55px,85px) scale(.94); }
+.photo-card:nth-child(even) { transform:translate(55px,85px) scale(.94); }
+.photo-card.visible { opacity:1; transform:translate(0,0) scale(1); }
+.photo-card:hover { border-color:#e7b1c5a0; }
+.photo-card img { display:block; width:100%; height:330px; object-fit:cover; transition:transform .8s; }
+.photo-card:hover img { transform:scale(1.045); }
+.photo-card figcaption { padding:13px 15px; color:#ead9e2; font-size:14px; letter-spacing:1px; }
+.photo-card figcaption span { float:right; color:var(--pink); }
+.note-wrap { padding:20px 22px 110px; }
+.note {
+  width:min(690px,100%); margin:auto; padding:clamp(28px,6vw,55px);
+  border:1px solid #e9b5ca55; border-radius:22px; background:linear-gradient(135deg,#ffffff0d,#ffffff05);
+  box-shadow:0 25px 80px #0004; text-align:center; backdrop-filter:blur(8px);
+}
+.note h2 { color:var(--pink); font-size:34px; font-weight:normal; margin:0 0 25px; }
+.note p { color:#eadfe6; line-height:2; font-size:16px; }
+.signature { color:var(--pink); margin-top:25px; font-style:italic; }
+footer { text-align:center; padding:30px 20px 45px; color:#a997a3; font-size:13px; }
+.heart { position:fixed; bottom:-30px; z-index:2; color:#eaa4c1; pointer-events:none; animation:rise linear forwards; }
+@keyframes rise { to { transform:translateY(-110vh) rotate(35deg); opacity:0; } }
+@media(max-width:600px) {
+  .hero { min-height:72vh; }
+  .photo-card img { height:290px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+}
+
+.music-wrap { padding: 10px 22px 85px; }
+.music-card {
+  width:min(690px,100%); margin:auto; padding:clamp(25px,5vw,42px);
+  border:1px solid #e9b5ca55; border-radius:22px;
+  background:linear-gradient(135deg,#ffffff10,#ffffff05);
+  box-shadow:0 25px 80px #0004; text-align:center; backdrop-filter:blur(8px);
+}
+.music-card h2 { color:var(--pink); font-size:clamp(28px,5vw,38px); font-weight:normal; margin:12px 0; }
+.music-sub { color:var(--muted); line-height:1.7; font-size:14px; }
+.disc {
+  width:104px; height:104px; margin:24px auto; border-radius:50%;
+  display:grid; place-items:center; font-size:28px; color:#f7d8e5;
+  background:radial-gradient(circle,#211521 0 12%,#d98eae 13% 17%,#291b2a 18% 100%);
+  border:5px solid #e7b1c544; box-shadow:0 0 35px #d985a944;
+}
+.disc.playing { animation:spin 5s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.player-controls { display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap; margin:20px 0 12px; }
+.player-btn { border:1px solid #e8a9c5; background:#e8a9c51a; color:white; border-radius:40px; padding:12px 24px; cursor:pointer; }
+.player-btn:hover { background:#e8a9c544; }
+#seek { width:100%; accent-color:#e8a9c5; cursor:pointer; }
+.time-row { display:flex; justify-content:space-between; color:#bbaab6; font:11px Arial,sans-serif; margin-top:7px; }
+.lyrics-box { min-height:116px; display:grid; place-items:center; margin:27px 0 5px; padding:15px; border-top:1px solid #e9b5ca33; }
+.lyric-line { color:#f5d6e3; font-size:clamp(19px,4vw,25px); line-height:1.6; opacity:0; transform:translateY(12px); transition:opacity .55s,transform .55s; }
+.lyric-line.show { opacity:1; transform:translateY(0); }
+.lyric-caption { color:#a997a3; font:10px Arial,sans-serif; letter-spacing:2px; text-transform:uppercase; }
+
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="intro-inner">
+    <div class="envelope" role="button" tabindex="0" aria-label="Open the letter" onclick="openLetter()"></div>
+    <div class="eyebrow">A little collection of memories</div>
+    <h1>For Lina <span style="color:var(--pink)">♡</span></h1>
+    <p>Whenever you're ready, there's a little page<br>I'd like to share with you.</p>
+    <button class="pill" onclick="openLetter()">Open the letter</button>
+  </div>
+</div>
+
+<main>
+  <header class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">A page made with care</div>
+      <h1>Our <em>Memories</em></h1>
+      <p>Some moments become memories that we carry with us. Here are a few moments I wanted to remember and appreciate.</p>
+      <div class="scroll-note">SCROLL TO REMEMBER &nbsp; ↓</div>
+    </div>
+  </header>
+
+  <section class="section" id="gallery">
+    <div class="section-head">
+      <small>Little moments, lasting memories</small>
+      <h2>Through the photos</h2>
+      <p>A collection of moments that meant something to me.</p>
+    </div>
+    <div class="gallery">
+      <figure class="photo-card reveal" style="--delay:0ms">
+        <img src="photos/memory-01.jpg" alt="A shared memory 1" loading="lazy">
+        <figcaption>Memory 01 <span>✦</span></figcaption>
+      </figure>
+      <figure class="photo-card reveal" style="--delay:70ms">
+        <img src="photos/memory-02.jpg" alt="A shared memory 2" loading="lazy">
+        <figcaption>Memory 02 <span>✦</span></figcaption>
+      </figure>
+      <figure class="photo-card reveal" style="--delay:140ms">
+        <img src="photos/memory-03.jpg" alt="A shared memory 3" loading="lazy">
+        <figcaption>Memory 03 <span>✦</span></figcaption>
+      </figure>
+      <figure class="photo-card reveal" style="--delay:210ms">
+        <img src="photos/memory-04.jpg" alt="A shared memory 4" loading="lazy">
+        <figcaption>Memory 04 <span>✦</span></figcaption>
+      </figure>
+      <figure class="photo-card reveal" style="--delay:280ms">
+        <img src="photos/memory-05.jpg" alt="A shared memory 5" loading="lazy">
+        <figcaption>Memory 05 <span>✦</span></figcaption>
+      </figure>
+      <figure class="photo-card reveal" style="--delay:350ms">
+        <img src="photos/memory-06.jpg" alt="A shared memory 6" loading="lazy">
+        <figcaption>Memory 06 <span>✦</span></figcaption>
+      </figure>
+      <figure class="photo-card reveal" style="--delay:420ms">
+        <img src="photos/memory-07.jpg" alt="A shared memory 7" loading="lazy">
+        <figcaption>Memory 07 <span>✦</span></figcaption>
+      </figure>
+      <figure class="photo-card reveal" style="--delay:490ms">
+        <img src="photos/memory-08.jpg" alt="A shared memory 8" loading="lazy">
+        <figcaption>Memory 08 <span>✦</span></figcaption>
+      </figure>
+      <figure class="photo-card reveal" style="--delay:560ms">
+        <img src="photos/memory-09.jpg" alt="A shared memory 9" loading="lazy">
+        <figcaption>Memory 09 <span>✦</span></figcaption>
+      </figure>
+      <figure class="photo-card reveal" style="--delay:630ms">
+        <img src="photos/memory-10.jpg" alt="A shared memory 10" loading="lazy">
+        <figcaption>Memory 10 <span>✦</span></figcaption>
+      </figure>
+      <figure class="photo-card reveal" style="--delay:700ms">
+        <img src="photos/memory-11.jpg" alt="A shared memory 11" loading="lazy">
+        <figcaption>Memory 11 <span>✦</span></figcaption>
+      </figure>
+      <figure class="photo-card reveal" style="--delay:770ms">
+        <img src="photos/memory-12.jpg" alt="A shared memory 12" loading="lazy">
+        <figcaption>Memory 12 <span>✦</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <section class="music-wrap" id="music">
+    <div class="music-card reveal">
+      <div class="eyebrow">A song for these memories</div>
+      <h2>Press play ♡</h2>
+      <p class="music-sub" id="musicHint">The song will try to start when you open the letter. If your browser blocks it, tap Play song.</p>
+      <div class="disc" id="disc">♫</div>
+      <audio id="memorySong" preload="metadata">
+        <source src="song.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+      <div class="player-controls">
+        <button class="player-btn" id="playBtn" type="button">▶ Play song</button>
+      </div>
+      <input id="seek" type="range" min="0" max="100" value="0" aria-label="Song progress">
+      <div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+
+      <div class="lyrics-box" aria-live="polite">
+        <div>
+          <div class="lyric-caption">A few words from me</div>
+          <div class="lyric-line show" id="lyricLine">Some memories stay with us. ♡</div>
+        </div>
+      </div>
+      <p class="music-sub">These are original words for this page, not the song's official lyrics.</p>
+    </div>
+  </section>
+
+  <section class="note-wrap">
+    <article class="note reveal">
+      <div class="eyebrow">A note for you</div>
+      <h2>Dear Lina,</h2>
+      <p>
+        I made this page because I wanted to remember the good moments we shared.
+        I know things didn't work out the way I hoped, and I respect how you feel.
+        <br><br>
+        I still care about you, and if you would ever be open to talking and seeing
+        whether we could start again slowly, I'd be grateful for that chance.
+        There's no pressure to say yes or to reply. I'll respect your decision either way.
+        <br><br>
+        Thank you for the memories, and I genuinely wish you happiness.
+      </p>
+      <div class="signature">— With care ♡</div>
+    </article>
+  </section>
+  <footer>Made with care · Our Memories ♡</footer>
+</main>
+
+<script>
+async function openLetter() {
+  document.getElementById('intro').classList.add('hide');
+  // Starting playback from this click is allowed by most browsers.
+  // Browsers generally block sound autoplay before the visitor interacts.
+  try {
+    await song.play();
+  } catch (error) {
+    const musicHint = document.getElementById('musicHint');
+    if (musicHint) musicHint.textContent = 'Tap “Play song” if your browser blocks automatic playback.';
+  }
+}
+document.querySelectorAll('.reveal').forEach(el => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  observer.observe(el);
+});
+function makeHeart() {
+  const h = document.createElement('span');
+  h.className = 'heart';
+  h.textContent = Math.random() > .5 ? '♡' : '♥';
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = (12 + Math.random()*15) + 'px';
+  h.style.animationDuration = (7 + Math.random()*5) + 's';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 12500);
+}
+setInterval(makeHeart, 850);
+
+const song = document.getElementById('memorySong');
+const playBtn = document.getElementById('playBtn');
+const disc = document.getElementById('disc');
+const seek = document.getElementById('seek');
+const currentTimeLabel = document.getElementById('currentTime');
+const durationLabel = document.getElementById('duration');
+const lyricLine = document.getElementById('lyricLine');
+
+const originalLines = [
+  { time: 0, text: "Some memories stay with us. ♡" },
+  { time: 12, text: "I’m grateful for the moments we shared." },
+  { time: 24, text: "Even if things changed, those memories matter." },
+  { time: 36, text: "I respect your feelings and your choice." },
+  { time: 48, text: "I only hope life brings you happiness." },
+  { time: 60, text: "Thank you for being part of my story. ♡" }
+];
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60).toString().padStart(2, "0");
+  return `${mins}:${secs}`;
+}
+playBtn.addEventListener('click', async () => {
+  if (song.paused) {
+    try { await song.play(); }
+    catch (error) { alert("The song couldn't play. Check that song.mp3 is in the same folder as index.html."); }
+  } else {
+    song.pause();
+  }
+});
+song.addEventListener('play', () => {
+  playBtn.textContent = "❚❚ Pause song";
+  disc.classList.add('playing');
+});
+song.addEventListener('pause', () => {
+  playBtn.textContent = "▶ Play song";
+  disc.classList.remove('playing');
+});
+song.addEventListener('loadedmetadata', () => {
+  durationLabel.textContent = formatTime(song.duration);
+});
+song.addEventListener('timeupdate', () => {
+  currentTimeLabel.textContent = formatTime(song.currentTime);
+  durationLabel.textContent = formatTime(song.duration);
+  if (Number.isFinite(song.duration) && song.duration > 0) {
+    seek.value = (song.currentTime / song.duration) * 100;
+  }
+  let active = originalLines[0];
+  for (const line of originalLines) {
+    if (song.currentTime >= line.time) active = line;
+  }
+  if (lyricLine.textContent !== active.text) {
+    lyricLine.classList.remove('show');
+    setTimeout(() => {
+      lyricLine.textContent = active.text;
+      lyricLine.classList.add('show');
+    }, 180);
+  }
+});
+seek.addEventListener('input', () => {
+  if (Number.isFinite(song.duration)) song.currentTime = (seek.value / 100) * song.duration;
+});
+
+document.querySelector('.envelope').addEventListener('keydown', e => {
+  if(e.key === 'Enter' || e.key === ' ') openLetter();
+});
+</script>
+</body>
+</html>
